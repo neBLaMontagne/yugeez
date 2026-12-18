@@ -1,0 +1,270 @@
+/* Mise en page du site. Les couleurs se changent dans contenu.js. */
+:root {
+  --texte: #fff;
+  --accent: #ffadff;
+  --bouton-ecouter: #b55ad3;
+  --bouton-shop: #c68733;
+  --fond-menu: rgba(0, 0, 0, 0.55);
+  --largeur: 860px;
+  --titre: "Oswald", "Arial Narrow", sans-serif;
+  --corps: "Questrial", system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  color: var(--texte);
+  background: #111;
+  font-family: var(--corps);
+  font-size: 17px;
+  line-height: 1.6;
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+
+/* Fond plein écran fixe + voile pour la lisibilité */
+.fond {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background: #1b1430 center / cover no-repeat;
+}
+.fond::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(rgba(0,0,0,.25), rgba(0,0,0,.55));
+}
+
+/* ---------- En-tête ---------- */
+#entete { padding: 18px 20px 0; }
+.barre {
+  max-width: 1100px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+.reseaux { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.reseaux-trait { width: 1px; height: 24px; margin: 0 4px; background: rgba(255,255,255,.55); flex: none; }
+.reseau {
+  width: 40px; height: 40px;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  background: rgba(0,0,0,.45);
+  font-family: var(--titre);
+  text-decoration: none;
+  transition: transform .15s, background .15s;
+}
+.reseau:hover, .reseau:focus-visible { transform: translateY(-2px); background: rgba(0,0,0,.75); }
+.bouton-don {
+  padding: 8px 18px;
+  border-radius: 999px;
+  background: #ffc439;
+  color: #111;
+  font-weight: 700;
+  font-size: 14px;
+  text-decoration: none;
+}
+.bouton-don:hover { filter: brightness(1.08); }
+
+.logo { display: block; width: fit-content; margin: 18px auto 0; }
+.logo-img { max-height: 110px; width: auto; }
+
+.menu {
+  display: flex;
+  justify-content: center;
+  margin: 22px auto 0;
+  width: fit-content;
+  background: var(--fond-menu);
+  backdrop-filter: blur(6px);
+}
+.menu a {
+  padding: 10px 26px;
+  font-family: var(--titre);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: .08em;
+  text-decoration: none;
+  font-size: 15px;
+}
+.menu a:hover { background: rgba(255,255,255,.1); }
+.menu a.actif { background: var(--texte); color: #111; }
+
+/* ---------- Contenu ---------- */
+main {
+  flex: 1;
+  width: 100%;
+  max-width: var(--largeur);
+  margin: 0 auto;
+  padding: 40px 20px 60px;
+}
+h1, h2 {
+  font-family: var(--titre);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  line-height: 1.15;
+  text-align: center;
+  margin: 0 0 24px;
+  text-shadow: 0 2px 12px rgba(0,0,0,.5);
+}
+h1 { font-size: clamp(30px, 6vw, 52px); }
+h2 { font-size: clamp(24px, 4vw, 34px); margin-top: 60px; }
+.phrase { font-size: clamp(20px, 3.5vw, 28px); font-weight: 300; }
+.centre { text-align: center; }
+
+.bouton {
+  display: inline-block;
+  padding: 12px 40px;
+  font-family: var(--titre);
+  font-size: 20px;
+  font-weight: 500;
+  letter-spacing: .1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: #fff;
+  border: 0;
+  cursor: pointer;
+  transition: transform .15s, filter .15s;
+}
+.bouton:hover, .bouton:focus-visible { transform: translateY(-2px); filter: brightness(1.1); }
+.bouton-ecouter { background: var(--bouton-ecouter); }
+.bouton-shop { background: var(--bouton-shop); margin-top: 40px; }
+
+/* Accueil */
+.sortie { display: flex; flex-direction: column; align-items: center; text-align: center; }
+/* Photo principale : garde ses proportions (portrait ou carré) */
+.sortie .cover, .sortie .image-manquante { width: min(440px, 100%); height: auto; box-shadow: 0 20px 50px rgba(0,0,0,.5); }
+.sortie .image-manquante { aspect-ratio: 3 / 4; }
+.cover-lien { display: block; width: min(440px, 100%); transition: transform .2s; }
+.cover-lien .cover, .cover-lien .image-manquante { width: 100%; }
+.cover-lien:hover { transform: scale(1.015); }
+.date { color: var(--accent); margin: 20px 0; font-size: 18px; }
+
+.textes {
+  margin-top: 50px;
+  padding: 28px;
+  background: rgba(0,0,0,.45);
+  backdrop-filter: blur(6px);
+}
+.textes p { margin: 0 0 14px; }
+.textes .message { margin-top: 22px; padding-top: 22px; border-top: 1px solid rgba(255,255,255,.2); font-style: italic; }
+
+/* 2 visuels en vinyles : pochette carrée + disque qui dépasse à droite */
+.visuels { display: grid; grid-template-columns: 1fr 1fr; column-gap: 16%; margin-top: 50px; padding-right: 13%; }
+.vinyle { position: relative; aspect-ratio: 1; }
+.vinyle .pochette, .vinyle .image-manquante {
+  position: relative; z-index: 1;
+  width: 100%; height: 100%; object-fit: cover;
+  box-shadow: 0 14px 34px rgba(0,0,0,.55);
+}
+.disque {
+  position: absolute; top: 4%; left: 30%;
+  width: 92%; aspect-ratio: 1; border-radius: 50%;
+  background:
+    radial-gradient(circle, #d9d9d9 0 4%, #111 4.5% 15%, transparent 15.5%),
+    repeating-radial-gradient(circle, #151515 0 2px, #222 2px 3px);
+  box-shadow: 0 10px 28px rgba(0,0,0,.6), 0 0 0 1px rgba(255,255,255,.25), inset 0 0 40px rgba(255,255,255,.08);
+  transition: left .35s ease;
+}
+.vinyle:hover .disque { left: 38%; }
+
+.clips .video { position: relative; aspect-ratio: 16 / 9; margin-bottom: 24px; background: #000; }
+.clips iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+
+/* Musique */
+.banniere { margin-bottom: 36px; }
+.banniere-img, .banniere .image-manquante { width: 100%; aspect-ratio: 3 / 1; object-fit: cover; }
+.grille { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+/* Cases de vente (Musique et Shop) */
+.carte { display: flex; flex-direction: column; background: rgba(0,0,0,.55); backdrop-filter: blur(6px); box-shadow: 0 12px 30px rgba(0,0,0,.45); }
+.carte .cover, .carte .image-manquante { width: 100%; aspect-ratio: 1; object-fit: cover; }
+.carte-infos { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 16px 14px 20px; text-align: center; }
+.carte h3 { margin: 0; font-family: var(--titre); font-size: 22px; text-transform: uppercase; letter-spacing: .05em; }
+.carte .mention { margin: 0; font-size: 14px; opacity: .85; }
+.carte .prix { margin: 4px 0 8px; font-family: var(--titre); font-size: 24px; color: var(--accent); }
+.carte .bouton { margin-top: auto; font-size: 17px; padding: 10px 28px; }
+.grille-boutique { grid-template-columns: repeat(3, 1fr); }
+.spotify { margin-top: 50px; }
+.spotify iframe { width: 100%; border: 0; border-radius: 12px; }
+
+/* Contact */
+.formulaire {
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 28px;
+  background: rgba(0,0,0,.5);
+  backdrop-filter: blur(6px);
+}
+.champ { margin-bottom: 16px; }
+.champ label { display: block; margin-bottom: 6px; font-size: 15px; }
+.champ input, .champ textarea {
+  width: 100%;
+  padding: 11px 12px;
+  font: inherit;
+  color: #111;
+  background: #fff;
+  border: 2px solid transparent;
+}
+.champ input:focus, .champ textarea:focus { outline: none; border-color: var(--accent); }
+.piege { position: absolute; left: -9999px; }
+.etat { min-height: 1.6em; margin: 14px 0 0; }
+.etat.ok { color: #9ff0b0; }
+.etat.erreur { color: #ffb4b4; }
+.bouton:disabled { opacity: .6; cursor: wait; }
+
+/* Repère « image à ajouter » (disparaît dès que le fichier est là) */
+.image-manquante {
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 6px;
+  padding: 12px;
+  text-align: center;
+  font-size: 13px;
+  background: rgba(255,255,255,.08);
+  border: 2px dashed rgba(255,255,255,.45);
+}
+.image-manquante code { color: var(--accent); word-break: break-all; }
+.logo .image-manquante { width: 220px; height: 90px; }
+
+/* Messages d'aide */
+.alerte-contenu, .sans-js {
+  margin: 0;
+  padding: 16px 20px;
+  background: #b00020;
+  color: #fff;
+  font-weight: 700;
+  text-align: center;
+}
+
+/* ---------- Pied de page ---------- */
+#pied { padding: 24px 20px; text-align: center; color: var(--accent); font-size: 14px; background: rgba(0,0,0,.4); }
+#pied p { margin: 0; }
+
+/* ---------- Mobile ---------- */
+@media (max-width: 640px) {
+  body { font-size: 16px; }
+  .barre { justify-content: center; }
+  #entete { padding: 14px 12px 0; }
+  /* Une seule ligne : les icônes rétrécissent (32 px max) si la rangée est trop longue */
+  .reseaux { gap: 5px; justify-content: center; flex-wrap: nowrap; max-width: 100%; }
+  .reseau { width: auto; height: auto; flex: 0 1 32px; min-width: 0; aspect-ratio: 1; }
+  .reseau img { width: 50%; height: auto; }
+  .reseaux-trait { height: 20px; margin: 0 2px; }
+  .menu { width: 100%; }
+  .menu a { flex: 1; text-align: center; padding: 10px 8px; letter-spacing: .04em; }
+  main { padding-top: 28px; }
+  .textes, .formulaire { padding: 20px; }
+  .visuels { column-gap: 17%; padding-right: 13%; }
+  .grille { gap: 14px; }
+  .grille-boutique { grid-template-columns: repeat(2, 1fr); }
+  .carte h3 { font-size: 17px; }
+  .carte .mention { font-size: 12px; }
+  .carte .prix { font-size: 20px; }
+  .carte .bouton { font-size: 14px; padding: 9px 14px; letter-spacing: .05em; }
+}
